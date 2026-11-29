@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Bottega Adriana — Crochê & Costura</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: #f6efe6;
+                --bg-claro: #fbf8f3;
+                --bg-areia: #efe4d6;
+                --marrom: #331e0f;
+                --marrom-medio: #4a2e1b;
+                --texto: #2b190c;
+                --texto-suave: #6e5746;
+                --dourado: #b38343;
+                --dourado-claro: #d8b788;
+                --borda: #e2d3c1;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: "Plus Jakarta Sans", sans-serif;
+                background-color: var(--bg);
+                color: var(--texto);
+                line-height: 1.5;
+                overflow-x: hidden;
+            }
+
+            h1,
+            h2,
+            h3,
+            .serif {
+                font-family: "Cormorant Garamond", serif;
+            }
+
+            .cursiva {
+                font-family: "Pinyon Script", cursive;
+            }
+
+            /* FITA SUPERIOR ANIMADA (DIREITA -> ESQUERDA) */
+            .fita-topo {
+                background-color: var(--marrom);
+                color: #f3e6d6;
+                font-size: 0.8rem;
+                padding: 9px 0;
+                overflow: hidden;
+                white-space: nowrap;
+                border-bottom: 1px solid rgba(216, 183, 136, 0.2);
+            }
+
+            .fita-trilho {
+                display: inline-flex;
+                animation: rodarEsquerda 26s linear infinite;
+            }
+
+            .fita-topo:hover .fita-trilho {
+                animation-play-state: paused;
+            }
+
+            .fita-item {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 0 32px;
+            }
+
+            .fita-sep {
+                color: var(--dourado-claro);
+                margin-left: 32px;
+                opacity: 0.6;
+            }
+
+            @keyframes rodarEsquerda {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* CABEÇALHO */
+            header {
+                background-color: var(--bg-claro);
+                padding: 16px 6%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid var(--borda);
+                position: sticky;
+                top: 0;
+                z-index: 90;
+            }
+
+            .marca {
+                text-decoration: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .marca-titulo {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.7rem;
+                font-weight: 700;
+                color: var(--marrom);
+                line-height: 1;
+            }
+
+            .marca-sub {
+                font-size: 0.62rem;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                color: var(--dourado);
+                margin-top: 4px;
+            }
+
+            .menu-principal {
+                display: flex;
+                gap: 30px;
+            }
+
+            .menu-principal a {
+                text-decoration: none;
+                color: var(--texto);
+                font-size: 0.9rem;
+                font-weight: 500;
+                padding-bottom: 4px;
+                border-bottom: 2px solid transparent;
+                transition: 0.2s;
+            }
+
+            .menu-principal a:hover,
+            .menu-principal a.ativo {
+                color: var(--dourado);
+                border-bottom-color: var(--dourado);
+            }
+
+            .acoes-topo {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+
+            .btn-icone {
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: var(--marrom);
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px;
+            }
+
+            .contador-sacola {
+                position: absolute;
+                top: -4px;
+                right: -7px;
+                background-color: var(--marrom);
+                color: #fff;
+                font-size: 0.68rem;
+                font-weight: 600;
+                width: 17px;
+                height: 17px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+            }
+
+            /* HERO / BANNER PRINCIPAL */
+            .hero {
+                position: relative;
+                min-height: 540px;
+                display: flex;
+                align-items: center;
+                padding: 70px 6%;
+                background:
+                    linear-gradient(
+                        90deg,
+                        rgba(43, 25, 12, 0.92) 0%,
+                        rgba(43, 25, 12, 0.72) 52%,
+                        rgba(43, 25, 12, 0.25) 100%
+                    ),
+                    url("https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1600&q=80")
+                        center/cover no-repeat;
+                color: #fbf5ed;
+            }
+
+            .hero-conteudo {
+                max-width: 560px;
+            }
+
+            .hero-tag {
+                font-size: 0.75rem;
+                letter-spacing: 2.8px;
+                text-transform: uppercase;
+                color: var(--dourado-claro);
+                margin-bottom: 14px;
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 5.2vw, 4.3rem);
+                font-weight: 500;
+                line-height: 1.08;
+                margin-bottom: 18px;
+            }
+
+            .hero h1 em {
+                font-style: italic;
+                color: #f3dcc0;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                color: #e6d7c6;
+                margin-bottom: 30px;
+                max-width: 470px;
+            }
+
+            .btn-dourado {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                background-color: var(--dourado);
+                color: #fff;
+                text-decoration: none;
+                padding: 13px 28px;
+                border-radius: 50px;
+                font-size: 0.9rem;
+                font-weight: 500;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                cursor: pointer;
+                transition:
+                    background-color 0.25s,
+                    transform 0.2s;
+            }
+
+            .btn-dourado:hover {
+                background-color: #9b6e32;
+                transform: translateY(-2px);
+            }
+
+            /* FAIXA DE VANTAGENS */
+            .vantagens-barra {
+                background-color: var(--marrom);
+                color: #f3e6d6;
+                padding: 24px 6%;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+                border-top: 1px solid rgba(216, 183, 136, 0.25);
+            }
+
+            .vantagem-item {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding-right: 16px;
+                border-right: 1px solid rgba(216, 183, 136, 0.18);
+            }
+
+            .vantagem-item:last-child {
+                border-right: none;
+            }
+
+            .vantagem-icone {
+                color: var(--dourado-claro);
+                flex-shrink: 0;
+            }
+
+            .vantagem-item strong {
+                display: block;
+                font-size: 0.88rem;
+                font-weight: 600;
+                color: #fff;
+            }
+
+            .vantagem-item span {
+                font-size: 0.78rem;
+                color: #cbb8a6;
+            }
+
+            /* TÍTULOS DE SEÇÃO COM LINHA */
+            .secao {
+                padding: 76px 6%;
+            }
+
+            .cabecalho-secao {
+                text-align: center;
+                margin-bottom: 44px;
+            }
+
+            .kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 14px;
+                font-size: 0.72rem;
+                letter-spacing: 2.5px;
+                text-transform: uppercase;
+                color: var(--dourado);
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .kicker::before,
+            .kicker::after {
+                content: "";
+                width: 48px;
+                height: 1px;
+                background-color: var(--dourado-claro);
+            }
+
+            .cabecalho-secao h2 {
+                font-size: clamp(2.1rem, 4vw, 2.9rem);
+                font-weight: 600;
+                color: var(--marrom);
+            }
+
+            /* CATEGORIAS */
+            .categorias-grid {
+                max-width: 1180px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 22px;
+            }
+
+            .cat-card {
+                position: relative;
+                height: 290px;
+                border-radius: 14px;
+                overflow: hidden;
+                cursor: pointer;
+                display: flex;
+                align-items: flex-end;
+                padding: 22px;
+                color: #fff;
+                text-decoration: none;
+                box-shadow: 0 12px 26px rgba(43, 25, 12, 0.12);
+            }
+
+            .cat-card img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            .cat-card::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    to top,
+                    rgba(34, 18, 8, 0.92) 0%,
+                    rgba(34, 18, 8, 0.35) 55%,
+                    transparent 100%
+                );
+            }
+
+            .cat-card:hover img {
+                transform: scale(1.06);
+            }
+
+            .cat-info {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .cat-info h3 {
+                font-size: 1.55rem;
+                font-weight: 600;
+                line-height: 1.1;
+            }
+
+            .cat-info p {
+                font-size: 0.78rem;
+                color: #e3d3c1;
+            }
+
+            .cat-seta {
+                color: var(--dourado-claro);
+                font-size: 1.2rem;
+            }
+
+            /* SOBRE O ATELIÊ */
+            .sobre-faixa {
+                background-color: var(--bg-areia);
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                overflow: hidden;
+                border-top: 1px solid var(--borda);
+                border-bottom: 1px solid var(--borda);
+            }
+
+            .sobre-imagem {
+                height: 100%;
+                min-height: 430px;
+                position: relative;
+            }
+
+            .sobre-imagem img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-top-right-radius: 180px;
+                border-bottom-right-radius: 180px;
+                border-right: 4px solid var(--dourado-claro);
+            }
+
+            .sobre-texto {
+                padding: 60px 8%;
+                position: relative;
+            }
+
+            .sobre-texto .kicker::before {
+                display: none;
+            }
+
+            .sobre-texto h2 {
+                font-size: clamp(2.1rem, 3.6vw, 2.8rem);
+                color: var(--marrom);
+                margin-bottom: 16px;
+                line-height: 1.15;
+            }
+
+            .sobre-texto p {
+                color: var(--texto-suave);
+                font-size: 0.96rem;
+                margin-bottom: 28px;
+                max-width: 480px;
+            }
+
+            .assinatura-atelie {
+                margin-top: 22px;
+                text-align: right;
+                font-family: "Cormorant Garamond", serif;
+                font-style: italic;
+                font-size: 1.25rem;
+                color: var(--marrom);
+            }
+
+            /* VITRINE DE PRODUTOS */
+            .filtros {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-bottom: 36px;
+                flex-wrap: wrap;
+            }
+
+            .filtros button {
+                background: var(--bg-claro);
+                border: 1px solid var(--borda);
+                padding: 8px 22px;
+                border-radius: 50px;
+                font-size: 0.86rem;
+                font-weight: 500;
+                color: var(--texto-suave);
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .filtros button.ativo,
+            .filtros button:hover {
+                background-color: var(--marrom);
+                color: #fff;
+                border-color: var(--marrom);
+            }
+
+            .produtos-grid {
+                max-width: 1180px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 26px;
+            }
+
+            .produto-card {
+                background: var(--bg-claro);
+                border: 1px solid var(--borda);
+                border-radius: 14px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition:
+                    transform 0.25s,
+                    box-shadow 0.25s;
+            }
+
+            .produto-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 28px rgba(43, 25, 12, 0.08);
+            }
+
+            .produto-img {
+                aspect-ratio: 1 / 1;
+                position: relative;
+                overflow: hidden;
+                background: var(--bg-areia);
+            }
+
+            .produto-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .produto-tag {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                background: rgba(51, 30, 15, 0.85);
+                color: #f3e6d6;
+                font-size: 0.72rem;
+                padding: 4px 10px;
+                border-radius: 20px;
+            }
+
+            .produto-corpo {
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+            }
+
+            .produto-corpo h3 {
+                font-size: 1.4rem;
+                color: var(--marrom);
+                margin-bottom: 6px;
+            }
+
+            .produto-corpo p {
+                font-size: 0.84rem;
+                color: var(--texto-suave);
+                margin-bottom: 16px;
+                flex: 1;
+            }
+
+            .produto-rodape {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 12px;
+                border-top: 1px solid var(--borda);
+            }
+
+            .preco {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.45rem;
+                font-weight: 700;
+                color: var(--marrom);
+            }
+
+            .btn-comprar {
+                background-color: var(--dourado);
+                color: #fff;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 50px;
+                font-size: 0.82rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .btn-comprar:hover {
+                background-color: var(--marrom);
+            }
+
+            /* DEPOIMENTOS */
+            .depoimentos {
+                background:
+                    linear-gradient(rgba(45, 25, 12, 0.91), rgba(45, 25, 12, 0.94)),
+                    url("https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=1500&q=80")
+                        center/cover;
+                color: #fbf5ed;
+                padding: 80px 6%;
+            }
+
+            .depoimentos .kicker {
+                color: var(--dourado-claro);
+            }
+
+            .depoimentos .kicker::before,
+            .depoimentos .kicker::after {
+                background-color: rgba(216, 183, 136, 0.45);
+            }
+
+            .depoimentos h2 {
+                color: #fbf5ed;
+            }
+
+            .depoimentos-lista {
+                max-width: 1180px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .depo-card {
+                background: rgba(78, 49, 29, 0.62);
+                border: 1px solid rgba(216, 183, 136, 0.25);
+                border-radius: 14px;
+                padding: 26px;
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+                backdrop-filter: blur(6px);
+            }
+
+            .depo-avatar {
+                width: 62px;
+                height: 62px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid var(--dourado);
+                flex-shrink: 0;
+            }
+
+            .depo-estrelas {
+                color: #e6a93b;
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+                margin-bottom: 6px;
+            }
+
+            .depo-fala {
+                font-family: "Cormorant Garamond", serif;
+                font-style: italic;
+                font-size: 1.15rem;
+                line-height: 1.42;
+                color: #f4ebe1;
+                margin-bottom: 12px;
+            }
+
+            .depo-autor {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: var(--dourado-claro);
+            }
+
+            .depo-local {
+                font-size: 0.75rem;
+                color: #cbb8a6;
+            }
+
+            /* NEWSLETTER */
+            .newsletter {
+                background: linear-gradient(90deg, #efe3d3 0%, #faf4ec 50%, #efe3d3 100%);
+                padding: 38px 6%;
+                border-top: 1px solid var(--borda);
+            }
+
+            .newsletter-box {
+                max-width: 1120px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+
+            .newsletter-info {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .newsletter-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: #fff;
+                border: 1px solid var(--dourado-claro);
+                display: grid;
+                place-items: center;
+                color: var(--dourado);
+            }
+
+            .newsletter-info h3 {
+                font-size: 1.65rem;
+                color: var(--marrom);
+                line-height: 1.1;
+            }
+
+            .newsletter-info p {
+                font-size: 0.85rem;
+                color: var(--texto-suave);
+            }
+
+            .newsletter-form {
+                display: flex;
+                background: #fff;
+                padding: 5px;
+                border-radius: 50px;
+                border: 1px solid #d9c7b2;
+                width: 100%;
+                max-width: 430px;
+            }
+
+            .newsletter-form input {
+                border: none;
+                outline: none;
+                padding: 10px 18px;
+                flex: 1;
+                font-size: 0.86rem;
+                background: transparent;
+            }
+
+            .newsletter-form button {
+                background: var(--dourado);
+                color: #fff;
+                border: none;
+                padding: 10px 26px;
+                border-radius: 50px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .newsletter-form button:hover {
+                background: var(--marrom);
+            }
+
+            /* RODAPÉ */
+            footer {
+                background-color: var(--marrom);
+                color: #e6d7c6;
+                padding: 64px 6% 24px;
+            }
+
+            .footer-grid {
+                max-width: 1180px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1.3fr 1fr;
+                gap: 40px;
+                padding-bottom: 46px;
+                border-bottom: 1px solid rgba(216, 183, 136, 0.2);
+            }
+
+            .footer-logo {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-logo .marca-titulo {
+                color: #fbf5ed;
+                font-size: 1.85rem;
+            }
+
+            .footer-desc {
+                margin-top: 14px;
+                font-size: 0.86rem;
+                color: #cbb8a6;
+                line-height: 1.6;
+            }
+
+            .footer-col h4 {
+                font-size: 0.95rem;
+                color: #fff;
+                margin-bottom: 16px;
+                font-weight: 600;
+            }
+
+            .footer-col ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .footer-col li,
+            .footer-col a {
+                color: #cbb8a6;
+                text-decoration: none;
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: 0.2s;
+            }
+
+            .footer-col a:hover {
+                color: var(--dourado-claro);
+            }
+
+            .redes {
+                display: flex;
+                gap: 12px;
+            }
+
+            .redes a {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                border: 1px solid rgba(216, 183, 136, 0.35);
+                display: grid;
+                place-items: center;
+                color: #f3e6d6;
+                font-size: 0.8rem;
+                font-weight: 600;
+            }
+
+            .redes a:hover {
+                background-color: var(--dourado);
+                border-color: var(--dourado);
+                color: #fff;
+            }
+
+            .footer-final {
+                max-width: 1180px;
+                margin: 22px auto 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+                font-size: 0.78rem;
+                color: #a99481;
+            }
+
+            /* ASSISTENTE PONTINHO */
+            .pontinho-btn {
+                position: fixed;
+                bottom: 22px;
+                right: 22px;
+                background-color: var(--marrom);
+                color: #fbf5ed;
+                border: 1px solid var(--dourado);
+                padding: 12px 18px;
+                border-radius: 50px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+                z-index: 95;
+            }
+
+            .pontinho-janela {
+                position: fixed;
+                bottom: 76px;
+                right: 22px;
+                width: 320px;
+                background: var(--bg-claro);
+                border: 1px solid var(--borda);
+                border-radius: 16px;
+                box-shadow: 0 18px 40px rgba(43, 25, 12, 0.22);
+                overflow: hidden;
+                display: none;
+                z-index: 96;
+            }
+
+            .pontinho-janela.aberta {
+                display: block;
+            }
+
+            .pontinho-topo {
+                background: var(--marrom);
+                color: #fff;
+                padding: 14px 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.9rem;
+            }
+
+            .pontinho-corpo {
+                padding: 16px;
+                font-size: 0.85rem;
+                color: var(--texto);
+            }
+
+            .pontinho-opcoes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 12px;
+            }
+
+            .pontinho-opcoes button {
+                background: var(--bg-areia);
+                border: 1px solid var(--borda);
+                padding: 5px 11px;
+                border-radius: 20px;
+                font-size: 0.76rem;
+                cursor: pointer;
+            }
+
+            .pontinho-opcoes button:hover {
+                background: var(--dourado);
+                color: #fff;
+            }
+
+            /* RESPONSIVO */
+            @media (max-width: 960px) {
+                .vantagens-barra,
+                .categorias-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .sobre-faixa,
+                .depoimentos-lista {
+                    grid-template-columns: 1fr;
+                }
+                .sobre-imagem img {
+                    border-radius: 0;
+                    border-right: none;
+                    border-bottom: 4px solid var(--dourado-claro);
+                }
+                .footer-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .menu-principal {
+                    display: none;
+                }
+                .vantagens-barra,
+                .categorias-grid,
+                .footer-grid {
+                    grid-template-columns: 1fr;
+                }
+                .vantagem-item {
+                    border-right: none;
+                    border-bottom: 1px solid rgba(216, 183, 136, 0.18);
+                    padding-bottom: 12px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="fita-topo">
+            <div class="fita-trilho">
+                <div class="fita-item">
+                    🚚 Frete grátis para todo o Brasil em compras acima de R$ 199 <span class="fita-sep">•</span> 🔒
+                    Compra segura
+                </div>
+                <div class="fita-item">
+                    🧶 Peças exclusivas feitas à mão sob encomenda <span class="fita-sep">•</span> 💳 Parcele em até 6x
+                    sem juros
+                </div>
+                <div class="fita-item">
+                    🚚 Frete grátis para todo o Brasil em compras acima de R$ 199 <span class="fita-sep">•</span> 🔒
+                    Compra segura
+                </div>
+                <div class="fita-item">
+                    🧶 Peças exclusivas feitas à mão sob encomenda <span class="fita-sep">•</span> 💳 Parcele em até 6x
+                    sem juros
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <a href="#inicio" class="marca">
+                <span class="marca-titulo">Bottega Adriana</span>
+                <span class="marca-sub">Crochê &amp; Costura</span>
+            </a>
+
+            <nav class="menu-principal">
+                <a href="#inicio" class="ativo">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#sobre">Sobre Nós</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <div class="acoes-topo">
+                <button class="btn-icone" title="Buscar" onclick="document.getElementById('produtos').scrollIntoView()">
+                    <svg
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                </button>
+                <button
+                    class="btn-icone"
+                    title="Sacola"
+                    onclick="alert('Você tem ' + totalItens + ' peça(s) na sacola.')"
+                >
+                    <svg
+                        width="21"
+                        height="21"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+                        <path d="M6 7h12l1 13H5L6 7Z" />
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+                    </svg>
+                    <span class="contador-sacola" id="contadorSacola">0</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="hero" id="inicio">
+            <div class="hero-conteudo">
+                <span class="hero-tag">Crochê • Costura • Amor em cada detalhe</span>
+                <h1>Artesanato que <em>encanta e transforma</em></h1>
+                <p>
+                    Peças únicas, feitas à mão, com todo o cuidado e carinho para deixar sua casa e sua rotina ainda
+                    mais especiais.
+                </p>
+                <a href="#produtos" class="btn-dourado">Conheça nossa coleção →</a>
+            </div>
+        </section>
+
+        <div class="vantagens-barra">
+            <div class="vantagem-item">
+                <div class="vantagem-icone">✦</div>
+                <div>
+                    <strong>Qualidade Premium</strong>
+                    <span>em cada peça</span>
+                </div>
+            </div>
+            <div class="vantagem-item">
+                <div class="vantagem-icone">🔒</div>
+                <div>
+                    <strong>Compra Segura</strong>
+                    <span>seus dados protegidos</span>
+                </div>
+            </div>
+            <div class="vantagem-item">
+                <div class="vantagem-icone">🚚</div>
+                <div>
+                    <strong>Entrega para todo o Brasil</strong>
+                    <span>com código de rastreamento</span>
+                </div>
+            </div>
+            <div class="vantagem-item">
+                <div class="vantagem-icone">♡</div>
+                <div>
+                    <strong>Feito com Amor</strong>
+                    <span>ponto a ponto, sem pressa</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="secao">
+            <div class="cabecalho-secao">
+                <span class="kicker">Nossas Categorias</span>
+                <h2>Explore nossas criações</h2>
+            </div>
+
+            <div class="categorias-grid">
+                <a href="#produtos" class="cat-card" onclick="filtrarProdutos('croche')">
+                    <img
+                        src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=600&q=80"
+                        alt="Crochê"
+                    />
+                    <div class="cat-info">
+                        <div>
+                            <h3>Crochê</h3>
+                            <p>Beleza e aconchego em cada ponto</p>
+                        </div>
+                        <span class="cat-seta">›</span>
+                    </div>
+                </a>
+
+                <a href="#produtos" class="cat-card" onclick="filtrarProdutos('costura')">
+                    <img
+                        src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80"
+                        alt="Costura"
+                    />
+                    <div class="cat-info">
+                        <div>
+                            <h3>Costura</h3>
+                            <p>Elegância em cada detalhe</p>
+                        </div>
+                        <span class="cat-seta">›</span>
+                    </div>
+                </a>
+
+                <a href="#produtos" class="cat-card" onclick="filtrarProdutos('todos')">
+                    <img
+                        src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80"
+                        alt="Decoração"
+                    />
+                    <div class="cat-info">
+                        <div>
+                            <h3>Decoração</h3>
+                            <p>Deixe seu lar ainda mais especial</p>
+                        </div>
+                        <span class="cat-seta">›</span>
+                    </div>
+                </a>
+
+                <a href="#produtos" class="cat-card" onclick="filtrarProdutos('todos')">
+                    <img
+                        src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80"
+                        alt="Acessórios"
+                    />
+                    <div class="cat-info">
+                        <div>
+                            <h3>Acessórios</h3>
+                            <p>Estilo e charme em cada peça</p>
+                        </div>
+                        <span class="cat-seta">›</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="sobre-faixa" id="sobre">
+            <div class="sobre-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=80"
+                    alt="Mãos fazendo crochê"
+                />
+            </div>
+            <div class="sobre-texto">
+                <span class="kicker">Sobre o Ateliê</span>
+                <h2>Tradição, arte e dedicação</h2>
+                <p>
+                    Na Bottega Adriana, cada peça de crochê e de costura nasce à mão, ponto a ponto, em poucas unidades
+                    e com o cuidado de quem não tem pressa. Transformamos fios e tecidos escolhidos a dedo em criações
+                    feitas para durar.
+                </p>
+                <a href="#produtos" class="btn-dourado">Ver peças disponíveis ›</a>
+                <div class="assinatura-atelie">Mais que artesanato, um pedaço de amor em cada detalhe. ♡</div>
+            </div>
+        </section>
+
+        <section class="secao" id="produtos">
+            <div class="cabecalho-secao">
+                <span class="kicker">Coleção Artesanal</span>
+                <h2>Peças únicas feitas à mão</h2>
+            </div>
+
+            <div class="filtros">
+                <button class="ativo" data-filtro="todos" onclick="filtrarProdutos('todos', this)">Todas</button>
+                <button data-filtro="croche" onclick="filtrarProdutos('croche', this)">Crochê</button>
+                <button data-filtro="costura" onclick="filtrarProdutos('costura', this)">Costura</button>
+            </div>
+
+            <div class="produtos-grid" id="listaProdutos">
+                <article class="produto-card" data-categoria="croche">
+                    <div class="produto-img">
+                        <span class="produto-tag">Crochê</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80"
+                            alt="Manta Texturizada Terracota"
+                        />
+                    </div>
+                    <div class="produto-corpo">
+                        <h3>Manta Texturizada Terracota</h3>
+                        <p>Fio 100% algodão macio, ideal para sofá ou pé de cama. Acabamento artesanal.</p>
+                        <div class="produto-rodape">
+                            <span class="preco">R$ 249,00</span>
+                            <button class="btn-comprar" onclick="adicionarSacola('Manta Texturizada Terracota')">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto-card" data-categoria="costura">
+                    <div class="produto-img">
+                        <span class="produto-tag">Costura</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=600&q=80"
+                            alt="Bolsa Estruturada em Linho"
+                        />
+                    </div>
+                    <div class="produto-corpo">
+                        <h3>Bolsa Estruturada em Linho</h3>
+                        <p>Costura reforçada, forro interno em algodão cru e bolso organizador.</p>
+                        <div class="produto-rodape">
+                            <span class="preco">R$ 179,00</span>
+                            <button class="btn-comprar" onclick="adicionarSacola('Bolsa Estruturada em Linho')">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto-card" data-categoria="croche">
+                    <div class="produto-img">
+                        <span class="produto-tag">Crochê</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=600&q=80"
+                            alt="Capa de Almofada Ponto Pipoca"
+                        />
+                    </div>
+                    <div class="produto-corpo">
+                        <h3>Capa de Almofada Ponto Pipoca</h3>
+                        <p>Trama encorpada em tom cru natural com fechamento discreto em botões de madeira.</p>
+                        <div class="produto-rodape">
+                            <span class="preco">R$ 119,00</span>
+                            <button class="btn-comprar" onclick="adicionarSacola('Capa de Almofada Ponto Pipoca')">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto-card" data-categoria="costura">
+                    <div class="produto-img">
+                        <span class="produto-tag">Costura</span>
+                        <img
+                            src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80"
+                            alt="Kit Mesa Posta em Linho"
+                        />
+                    </div>
+                    <div class="produto-corpo">
+                        <h3>Kit Mesa Posta em Linho (4 lugares)</h3>
+                        <p>Lugares americanos com canto mitrado perfeito e guardanapos combinando.</p>
+                        <div class="produto-rodape">
+                            <span class="preco">R$ 158,00</span>
+                            <button class="btn-comprar" onclick="adicionarSacola('Kit Mesa Posta em Linho')">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="depoimentos" id="depoimentos">
+            <div class="cabecalho-secao">
+                <span class="kicker">O que nossas clientes dizem</span>
+                <h2>Histórias reais, clientes felizes</h2>
+            </div>
+
+            <div class="depoimentos-lista">
+                <div class="depo-card">
+                    <img
+                        class="depo-avatar"
+                        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
+                        alt="Juliana Souza"
+                    />
+                    <div>
+                        <div class="depo-estrelas">★★★★★</div>
+                        <p class="depo-fala">
+                            “Simplesmente apaixonada! O trabalho é impecável, os pontos são perfeitos e chegou tudo
+                            muito bem embalado e cheiroso.”
+                        </p>
+                        <div class="depo-autor">Juliana Souza</div>
+                        <div class="depo-local">Londrina, PR</div>
+                    </div>
+                </div>
+
+                <div class="depo-card">
+                    <img
+                        class="depo-avatar"
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+                        alt="Carla Mendes"
+                    />
+                    <div>
+                        <div class="depo-estrelas">★★★★★</div>
+                        <p class="depo-fala">
+                            “Qualidade incrível e atendimento maravilhoso. Já comprei várias vezes e sempre me
+                            surpreendo com o capricho da Adriana!”
+                        </p>
+                        <div class="depo-autor">Carla Mendes</div>
+                        <div class="depo-local">Curitiba, PR</div>
+                    </div>
+                </div>
+
+                <div class="depo-card">
+                    <img
+                        class="depo-avatar"
+                        src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=150&q=80"
+                        alt="Fernanda Lima"
+                    />
+                    <div>
+                        <div class="depo-estrelas">★★★★★</div>
+                        <p class="depo-fala">
+                            “Cada peça é ainda mais linda pessoalmente. Recomendo de olhos fechados para quem busca algo
+                            exclusivo e feito com alma!”
+                        </p>
+                        <div class="depo-autor">Fernanda Lima</div>
+                        <div class="depo-local">São Paulo, SP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <div class="newsletter-box">
+                <div class="newsletter-info">
+                    <div class="newsletter-icon">✉</div>
+                    <div>
+                        <h3>Fique por dentro das novidades</h3>
+                        <p>Receba ofertas exclusivas, lançamentos de novas peças e muito mais!</p>
+                    </div>
+                </div>
+                <form
+                    class="newsletter-form"
+                    onsubmit="event.preventDefault(); this.reset(); alert('Cadastro realizado! Você receberá nossas novidades em breve.');"
+                >
+                    <input type="email" placeholder="Digite seu e-mail..." required />
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </div>
+        </section>
+
+        <footer id="contato">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <span class="marca-titulo">Bottega Adriana</span>
+                    <span class="marca-sub">Crochê &amp; Costura</span>
+                    <p class="footer-desc">
+                        Criando beleza em cada detalhe ♡<br />Peças artesanais únicas, produzidas em pequena escala com
+                        todo carinho.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="https://wa.me/5543991891564" target="_blank">📞 (43) 99189-1564</a></li>
+                        <li><a href="mailto:contato.atelie47@hotmail.com">✉️ contato.atelie47@hotmail.com</a></li>
+                        <li>🕒 Segunda a Sexta: 09h às 18h</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Siga-nos</h4>
+                    <div class="redes">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Pinterest">PI</a>
+                        <a href="https://wa.me/5543991891564" target="_blank" aria-label="WhatsApp">WA</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-final">
+                <div>🔒 Compra 100% segura &nbsp;|&nbsp; Política de Privacidade &nbsp;|&nbsp; Termos de Uso</div>
+                <div>© 2026 Bottega Adriana. Todos os direitos reservados.</div>
+            </div>
+        </footer>
+
+        <button class="pontinho-btn" onclick="togglePontinho()">🧶 Pontinho</button>
+        <div class="pontinho-janela" id="janelaPontinho">
+            <div class="pontinho-topo">
+                <strong>Pontinho • Assistente do ateliê</strong>
+                <button
+                    onclick="togglePontinho()"
+                    style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem"
+                >
+                    ×
+                </button>
+            </div>
+            <div class="pontinho-corpo">
+                <p id="respostaPontinho">Olá! Sou o Pontinho. Como posso ajudar você hoje?</p>
+                <div class="pontinho-opcoes">
+                    <button onclick="responderPontinho('horario')">Horário</button>
+                    <button onclick="responderPontinho('entrega')">Entrega</button>
+                    <button onclick="responderPontinho('encomendas')">Encomendas</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let totalItens = 0;
+
+            function adicionarSacola(nome) {
+                totalItens++;
+                document.getElementById("contadorSacola").textContent = totalItens;
+                alert(`"${nome}" foi adicionado à sua sacola!`);
+            }
+
+            function filtrarProdutos(categoria, botaoClicado) {
+                const botoes = document.querySelectorAll(".filtros button");
+                botoes.forEach((b) => b.classList.remove("ativo"));
+
+                if (botaoClicado) {
+                    botaoClicado.classList.add("ativo");
+                } else {
+                    const btnCorrespondente = document.querySelector(`.filtros button[data-filtro="${categoria}"]`);
+                    if (btnCorrespondente) btnCorrespondente.classList.add("ativo");
+                }
+
+                const cards = document.querySelectorAll(".produto-card");
+                cards.forEach((card) => {
+                    if (categoria === "todos" || card.dataset.categoria === categoria) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            }
+
+            function togglePontinho() {
+                document.getElementById("janelaPontinho").classList.toggle("aberta");
+            }
+
+            function responderPontinho(tipo) {
+                const campo = document.getElementById("respostaPontinho");
+                if (tipo === "horario") {
+                    campo.textContent = "Nosso atendimento funciona de segunda a sexta, das 09h às 18h.";
+                } else if (tipo === "entrega") {
+                    campo.textContent =
+                        "Enviamos para todo o Brasil com rastreio! Compras acima de R$ 199 têm frete grátis.";
+                } else if (tipo === "encomendas") {
+                    campo.textContent = "Fazemos peças sob medida! Chame a Adriana no WhatsApp (43) 99189-1564.";
+                }
+            }
+        </script>
+    </body>
+</html>
